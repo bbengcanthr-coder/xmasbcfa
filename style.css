@@ -1,0 +1,48 @@
+:root{--night:#08100e;--pine:#0e2a21;--pearl:#f2e8d8;--gold:#e9b95b;--berry:#c8435b;--line:rgba(242,232,216,.16);
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 38%,#123226 0%,var(--night) 58%,#040806 100%);color:var(--pearl);
+  font:400 16px/1.6 "Noto Sans Thai Looped",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+header{position:fixed;left:0;right:0;top:0;padding:calc(var(--safe-t) + 18px) 22px 0;pointer-events:none}
+h1{margin:0;font:400 clamp(28px,6vw,44px)/1.1 Chonburi,serif;letter-spacing:.01em;color:var(--gold);text-shadow:0 0 24px rgba(233,185,91,.35)}
+header p{margin:6px 0 0;font-size:14px;opacity:.75}
+#demo{position:fixed;top:calc(var(--safe-t) + 14px);right:14px;font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:rgba(8,16,14,.6)}
+#dock,#placebar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 18px);display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 24px)}
+#placebar{background:rgba(8,16,14,.85);border:1px solid var(--line);border-radius:18px;padding:10px 12px;backdrop-filter:blur(10px);flex-wrap:wrap;justify-content:center}
+#placebar span{font-size:14px;width:100%;text-align:center}
+#placebar[hidden],#demo[hidden]{display:none}
+button{font:600 15px/1 inherit;font-family:inherit;border-radius:12px;padding:13px 18px;border:1px solid var(--line);color:var(--pearl);background:transparent;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{background:var(--gold);color:#241a06;border-color:var(--gold)}
+.primary:disabled{opacity:.4;cursor:default}
+.ghost{background:rgba(8,16,14,.6);backdrop-filter:blur(8px)}
+dialog{border:1px solid var(--line);border-radius:22px;background:#0c1d17;color:var(--pearl);padding:24px;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(2,6,4,.7);backdrop-filter:blur(3px)}
+h2{margin:0 0 14px;font:400 24px/1.25 Chonburi,serif;color:var(--gold)}
+label,legend{display:block;font-size:14px;margin:0 0 14px;opacity:.95}
+legend{padding:0;margin-bottom:8px}
+fieldset{border:0;padding:0;margin:0 0 14px}
+small{opacity:.6;font-weight:400}
+input,textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(242,232,216,.06);color:var(--pearl);font:inherit}
+input[type=file]{padding:9px}
+textarea{resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:9px 14px;min-height:40px;font-weight:400}
+.chips button[aria-pressed=true]{border-color:var(--gold);background:rgba(233,185,91,.16);color:var(--gold);font-weight:600}
+.sw{display:flex;gap:10px}
+.sw button{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:2px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--pearl);box-shadow:0 0 0 2px var(--night) inset}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+#cimg{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 16px;border:3px solid var(--gold)}
+#cmsg{margin:14px 0 0;padding:16px;border-radius:14px;background:rgba(233,185,91,.1);border:1px solid rgba(233,185,91,.35);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+#reveal{width:100%}
+#toast{position:fixed;left:50%;top:calc(var(--safe-t) + 70px);transform:translate(-50%,-12px);opacity:0;transition:.25s;background:var(--pearl);color:#10241c;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){
+  dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:22px 22px 0 0;padding-bottom:calc(24px + var(--safe-b))}
+  #dock button{padding:13px 16px}
+}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}

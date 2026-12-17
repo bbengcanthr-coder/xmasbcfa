@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xmas w.BFCA</title>
+<meta name="description" content="ต้นคริสต์มาสออนไลน์ แขวนของประดับและซ่อนคำอวยพรไว้ให้เพื่อนมาเปิดอ่าน">
+<meta name="theme-color" content="#08100e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Noto+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="ต้นคริสต์มาส 3 มิติ"></canvas>
+
+<header>
+  <h1>Xmas w.BFCA</h1>
+  <p id="count">กำลังโหลดต้นไม้…</p>
+</header>
+
+<div id="demo" hidden>โหมดทดลอง · ข้อมูลอยู่ในเครื่องนี้เท่านั้น</div>
+
+<nav id="dock">
+  <button id="reset" class="ghost" type="button">จัดต้นไม้ใหม่</button>
+  <button id="add" class="primary" type="button">แขวนของของฉัน</button>
+</nav>
+
+<div id="placebar" hidden>
+  <span>แตะบนต้นไม้เพื่อเลือกตำแหน่ง</span>
+  <button id="pcancel" class="ghost" type="button">ยกเลิก</button>
+  <button id="pok" class="primary" type="button" disabled>แขวนเลย</button>
+</div>
+
+<dialog id="compose">
+  <form id="f">
+    <h2>แขวนของลงบนต้นไม้</h2>
+    <label>ชื่อของคุณ<input id="name" maxlength="30" required autocomplete="nickname"></label>
+    <fieldset><legend>ของประดับ</legend><div id="types" class="chips"></div></fieldset>
+    <fieldset id="colorset"><legend>สี</legend><div id="colors" class="sw"></div></fieldset>
+    <label id="photoset" hidden>รูปของคุณ<input id="file" type="file" accept="image/*"></label>
+    <label>คำอวยพร <small>จะถูกซ่อนไว้จนกว่าจะมีคนแตะเปิด</small>
+      <textarea id="message" maxlength="240" rows="4" required></textarea></label>
+    <div class="row">
+      <button type="button" class="ghost" id="fcancel">ยกเลิก</button>
+      <button type="submit" class="primary">เลือกตำแหน่งบนต้นไม้</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="card">
+  <h2 id="cname"></h2>
+  <img id="cimg" alt="" hidden>
+  <button id="reveal" class="primary" type="button">เปิดอ่านคำอวยพร</button>
+  <p id="cmsg" hidden></p>
+  <div class="row"><button id="cclose" class="ghost" type="button">ปิด</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
