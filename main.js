@@ -3,7 +3,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ============ ตั้งค่า: วาง Web App URL จาก Google Apps Script ตรงนี้ ============
    ถ้าเว้นว่างไว้ เกมจะรันเป็น "โหมดทดลอง" เก็บข้อมูลในเครื่องเท่านั้น */
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyxD0oUqAQ--2RkMsK-qnU5tEAGqgKUNdbdwPsqDDDt_mpeqj2TBWmgAkavzMw4nwg/exec';
 
 const $ = s => document.querySelector(s);
 const TYPES = { ball: 'ลูกบอล', star: 'ดาว', heart: 'หัวใจ', hat: 'หมวกซานต้า', sock: 'ถุงเท้า', photo: 'รูปของฉัน' };
